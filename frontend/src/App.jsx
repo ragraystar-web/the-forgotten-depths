@@ -13,6 +13,7 @@ function App() {
   const [checkoutMessage, setCheckoutMessage] = useState("");
   const [checkoutLoading, setCheckoutLoading] = useState(false);
   const [checkoutCompleted, setCheckoutCompleted] = useState(false);
+  const [completedOrderTotal, setCompletedOrderTotal] = useState(null);
   const checkoutLock = useRef(false);
   
   useEffect(() => {
@@ -180,6 +181,7 @@ if (cartTotal !== expectedTotal) {
       return false;
     }
 
+    setCompletedOrderTotal(data.order.total);
     setCheckoutCompleted(true);
 
     setCartItems([]);
@@ -294,7 +296,7 @@ return true;
     </div>
 
     <p>
-    Order Total: ₱{cartTotal.toLocaleString('en-PH')}
+      Order Total: ₱{(checkoutCompleted ? completedOrderTotal : cartTotal).toLocaleString('en-PH')}
     </p>
     
    

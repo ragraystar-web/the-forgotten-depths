@@ -1,6 +1,7 @@
 
 const express = require("express");
 const books = require("./books");
+const { calculateSubtotal } = require("./cobolCalculator");
 
 const app = express();
 const PORT = 3000;
@@ -23,7 +24,7 @@ app.get("/api/books", (req, res) => {
     res.json(books);
 });
 
-app.post("/api/checkout", (req, res) => {
+app.post("/api/checkout", async (req, res) => {
 
     if (!req.body.items || !Array.isArray(req.body.items) || req.body.items.length === 0) {
         return res.status(400).json({
@@ -62,7 +63,7 @@ app.post("/api/checkout", (req, res) => {
             });
         }
 
-            requestedQuantities[item.id] =
+        requestedQuantities[item.id] =
             (requestedQuantities[item.id] || 0) + item.quantity;
 
         if (requestedQuantities[item.id] > book.stock) {
@@ -71,16 +72,16 @@ app.post("/api/checkout", (req, res) => {
             });
         }
 
-        const subtotal = book.price * item.quantity;
-            total += subtotal;
+        const subtotal = await calculateSubtotal(book.price, item.quantity);
+        total += subtotal;
 
-            orderItems.push({
-                id: book.id,
-                title: book.title,
-                quantity: item.quantity,
-                unitPrice: book.price,
-                subtotal: subtotal
-            });
+        orderItems.push({
+            id: book.id,
+            title: book.title,
+            quantity: item.quantity,
+            unitPrice: book.price,
+            subtotal: subtotal
+        });
 
 
 }
