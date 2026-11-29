@@ -116,3 +116,10 @@ the-forgotten-depths/
 │
 ├── .gitignore
 └── README.md
+
+---
+
+## Documentation
+
+- [Launch Guide](docs/LAUNCH_GUIDE.md) — Instructions for starting the application in GitHub Codespaces, opening the storefront, and temporarily sharing it publicly.
+- [Documentation Folder](docs/README.md) — Additional project documentation.
