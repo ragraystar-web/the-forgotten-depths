@@ -162,3 +162,6 @@ vite.config.ts.timestamp-*
 
 # Generated transaction records
 /backend/data/orders.json
+
+# Generated inventory records
+/backend/data/inventory.json

@@ -3,9 +3,13 @@ const express = require("express");
 const books = require("./books");
 const { calculateSubtotal } = require("./cobolCalculator");
 const { getOrders, saveOrder } = require("./orderStorage");
+const { loadInventory, saveInventory } = require("./inventoryStorage");
 
 const app = express();
 const PORT = 3000;
+
+// Restore saved inventory when the backend starts
+loadInventory(books);
 
 function generateOrderId() {
     const date = new Date();
@@ -140,6 +144,9 @@ for (const id in requestedQuantities) {
 
     book.stock -= requestedQuantities[id];
 }
+
+// Persist updated inventory
+saveInventory(books);
 
 console.log("Checkout request received:", req.body);
 
