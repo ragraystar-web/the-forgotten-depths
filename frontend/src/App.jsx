@@ -6,6 +6,11 @@ import './App.css'
 function App() {
   const [books, setBooks] = useState([]);
   const [cartItems, setCartItems] = useState([]);
+  const [orders, setOrders] = useState([]);
+  const [isOrderHistoryOpen, setIsOrderHistoryOpen] = useState(false);
+  const [ordersLoading, setOrdersLoading] = useState(false);
+  const [ordersError, setOrdersError] = useState("");
+  const [selectedOrder, setSelectedOrder] = useState(null);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [selectedBook, setSelectedBook] = useState(null);
@@ -22,6 +27,27 @@ function App() {
     .then((data) => setBooks(data))
     .catch((error) => console.error("Error fetching books:", error));
   }, []);
+
+  const fetchOrders = async () => {
+    setOrdersLoading(true);
+    setOrdersError("");
+
+    try {
+      const response = await fetch("/api/orders");
+
+      if (!response.ok) {
+        throw new Error("Unable to retrieve order history.");
+      }
+
+      const data = await response.json();
+      setOrders(data);
+    } catch (error) {
+      setOrdersError(error.message);
+    } finally {
+      setOrdersLoading(false);
+    }
+  };
+
 
   const addToCart = (bookToAdd) => {
     setCheckoutCompleted(false);
@@ -212,8 +238,88 @@ return true;
     (total, item) => total + item.price * item.quantity, 0
   );
 
-  return (  
+  return (
+        
     <>
+
+    {isOrderHistoryOpen && (
+      <section className="order-history">
+        <div className="order-history-header">
+          <h2>Order History</h2>
+          <button onClick={() => setIsOrderHistoryOpen(false)}>
+            Back to Store
+          </button>
+        </div>
+
+        {ordersLoading && <p>Loading order history...</p>}
+
+        {ordersError && <p className="error-message">{ordersError}</p>}
+
+        {!ordersLoading && !ordersError && orders.length === 0 && (
+          <p>No orders have been recorded yet.</p>
+        )}
+
+{!ordersLoading && !ordersError && orders.length > 0 && (
+  <div className="order-list">
+    {orders.map((order) => (
+      <div className="order-card" key={order.orderId}>
+        <h3>{order.orderId}</h3>
+
+        <p>
+          Date: {new Date(order.date).toLocaleString('en-PH')}
+        </p>
+
+        <p>
+          Total: ₱{order.total.toLocaleString('en-PH', {
+            minimumFractionDigits: 2
+          })}
+        </p>
+
+        <button onClick={() => setSelectedOrder(order)}>
+          View Details
+        </button>
+      </div>
+    ))}
+  </div>
+)}
+
+{selectedOrder && (
+  <div className="order-details">
+    <h3>Order Details</h3>
+
+    <p>Order ID: {selectedOrder.orderId}</p>
+
+    <h4>Purchased Books</h4>
+
+    {selectedOrder.items.map((item) => (
+      <div className="order-detail-item" key={item.id}>
+        <p><strong>{item.title}</strong></p>
+        <p>Quantity: {item.quantity}</p>
+        <p>
+          Unit Price: ₱{item.unitPrice.toLocaleString('en-PH')}
+        </p>
+        <p>
+          Subtotal: ₱{item.subtotal.toLocaleString('en-PH')}
+        </p>
+      </div>
+    ))}
+
+    <h3>
+      Total: ₱{selectedOrder.total.toLocaleString('en-PH')}
+    </h3>
+
+    <button onClick={() => setSelectedOrder(null)}>
+      Close Details
+    </button>
+  </div>
+)}
+
+        </section>
+      )}
+      {!isOrderHistoryOpen && (
+
+        <>
+
       <header className="site-header">
         <div className="brand">
           <img src={logo} alt="The Forgotten Depths Bookstore" />
@@ -224,6 +330,15 @@ return true;
           <a href="#catalog">Catalog</a>
           <a href="#elder-scrolls">Elder Scrolls</a>
           <a href="#warhammer">Warhammer 40K</a>
+          <button
+            onClick={() => {
+              setIsOrderHistoryOpen(true);
+              setSelectedOrder(null);
+            fetchOrders();
+            }}
+          >
+            Order History
+          </button>
         </nav>
 
         <div className="header-actions">
@@ -489,10 +604,11 @@ return true;
       : "In Stock"}
 </p>
               
-              <button disabled={selectedBook.stock === 0}
+              <button
+                disabled={selectedBook.stock === 0}
                 onClick={() => addToCart(selectedBook)}
               >
-              {selectedBook.stock === 0 ? "Out of Stock" : "Add to Cart"}
+                {selectedBook.stock === 0 ? "Out of Stock" : "Add to Cart"}
               </button>
 
               </div>
@@ -500,9 +616,10 @@ return true;
           </div>
         </div>
       )}
-
-    </>
-  )
+      </>
+    )}
+  </>
+  );
 }
 
 export default App
