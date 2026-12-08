@@ -2,9 +2,26 @@
 const express = require("express");
 const books = require("./books");
 const { calculateSubtotal } = require("./cobolCalculator");
+const { getOrders, saveOrder } = require("./orderStorage");
 
 const app = express();
 const PORT = 3000;
+
+function generateOrderId() {
+    const date = new Date();
+    const datePart = date.toISOString().slice(0, 10).replace(/-/g, "");
+
+    const existingOrders = getOrders();
+
+    const todaysOrders = existingOrders.filter((order) =>
+        order.orderId.startsWith(`FD-${datePart}-`)
+    );
+
+    const nextSequence = todaysOrders.length + 1;
+    const sequencePart = String(nextSequence).padStart(4, "0");
+
+    return `FD-${datePart}-${sequencePart}`;
+}
 
 app.use(express.json());
 
@@ -22,6 +39,20 @@ app.get("/api/health", (req, res) => {
 
 app.get("/api/books", (req, res) => {
     res.json(books);
+});
+
+app.get("/api/orders", (req, res) => {
+    try {
+        const orders = getOrders();
+
+        res.json(orders);
+    } catch (error) {
+        console.error("Failed to retrieve orders:", error.message);
+
+        res.status(500).json({
+            error: "Unable to retrieve order history."
+        });
+    }
 });
 
 app.post("/api/checkout", async (req, res) => {
@@ -86,22 +117,38 @@ app.post("/api/checkout", async (req, res) => {
 
 }
 
-    for (const id in requestedQuantities) {
-        const book = books.find((book) => book.id === id);
+const order = {
+    orderId: generateOrderId(),
+    date: new Date().toISOString(),
+    items: orderItems,
+    total: total
+};
 
-        book.stock -= requestedQuantities[id];
-    }   
+try {
+    saveOrder(order);
+} catch (error) {
+    console.error("Failed to save order:", error.message);
 
-    console.log("Checkout request received:", req.body);
-
-    res.json({
-        message: "Checkout validated successfully!",
-        order: {
-        items: orderItems,
-        total: total
-        }
+    return res.status(500).json({
+        error: "Checkout could not be completed because the order could not be recorded."
     });
+}
+
+// Deduct inventory only after the order is successfully saved
+for (const id in requestedQuantities) {
+    const book = books.find((book) => book.id === id);
+
+    book.stock -= requestedQuantities[id];
+}
+
+console.log("Checkout request received:", req.body);
+
+res.json({
+    message: "Checkout validated successfully!",
+    order: order
 });
+
+}); // End of /api/checkout route
 
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);

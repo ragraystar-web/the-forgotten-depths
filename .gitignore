@@ -159,3 +159,6 @@ vite.config.ts.timestamp-*
 # Compiled COBOL executables
 /price-calculator
 /price-calculator-batch
+
+# Generated transaction records
+/backend/data/orders.json
