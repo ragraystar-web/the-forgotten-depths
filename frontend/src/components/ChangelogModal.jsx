@@ -3,6 +3,13 @@ function ChangelogModal({ onClose }) {
   const updates = [
     {
       date: "December 13, 2026",
+      title: "Shopping Cart Interaction",
+      description:
+        "Added click-outside functionality to close the shopping cart drawer, with improved backdrop interaction."
+    },
+
+    {
+      date: "December 13, 2026",
       title: "Archive Search",
       description:
         "Introduced a dedicated search page with book, author, and keyword search."

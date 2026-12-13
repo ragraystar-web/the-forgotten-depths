@@ -315,8 +315,16 @@ return true;
       {/* Shopping Cart */}
       
       {/* Shopping Cart Drawer */}
+      {/* Shopping Cart */}
       {isCartOpen && (
-        <div className="cart-panel">
+        <div
+          className="cart-backdrop"
+          onClick={() => setIsCartOpen(false)}
+        >
+        <div
+          className="cart-panel"
+          onClick={(event) => event.stopPropagation()}
+        >
           <div className="cart-header">
             <div>
               <p className="cart-eyebrow">THE ARCHIVES</p>
@@ -427,7 +435,9 @@ return true;
             </p>
           </div>
         </div>
+        </div>
       )}
+      
 
 
       {/* Checkout */}
