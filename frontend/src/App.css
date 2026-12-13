@@ -826,3 +826,34 @@
 #warhammer {
   margin-top: 70px;
 }
+
+/* ORNAMENTAL ARCHIVE DIVIDERS */
+
+.archive-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  max-width: 520px;
+  margin: 65px auto;
+  color: #c4a574;
+}
+
+.archive-divider::before,
+.archive-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(196, 165, 116, 0.75),
+    transparent
+  );
+}
+
+.archive-divider span {
+  font-size: 18px;
+  line-height: 1;
+  text-shadow: 0 0 8px rgba(196, 165, 116, 0.4);
+}

@@ -467,6 +467,9 @@ return true;
 
         
 <section id="catalog" className="catalog-intro">
+  <div className="archive-divider" aria-hidden="true">
+  <span>✦</span>
+  </div>
   <p className="section-label">THE ARCHIVES ARE OPEN</p>
   <h2>Discover the Collection</h2>
   <p>
@@ -493,6 +496,9 @@ return true;
     </a>
   </div>
 
+  <div className="archive-divider" aria-hidden="true">
+  <span>✦</span>
+  </div>
   <h2 id="elder-scrolls">The Elder Scrolls Archive</h2>
   <p>Chronicles, histories, and forgotten knowledge of Tamriel.</p>
 
@@ -529,6 +535,9 @@ return true;
 
   </div>
 
+  <div className="archive-divider" aria-hidden="true">
+  <span>✦</span>
+  </div>  
   <h2 id="warhammer">Warhammer 40,000 Archive</h2>
   <p>The grim darkness of the far future, chronicled across the Imperium and beyond.</p>
 
