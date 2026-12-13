@@ -5,9 +5,13 @@ const books = require("./books");
 const { calculateSubtotal } = require("./cobolCalculator");
 const { getOrders, saveOrder } = require("./orderStorage");
 const { loadInventory, saveInventory } = require("./inventoryStorage");
+const { randomUUID } = require("crypto");
 
 const app = express();
 const PORT = 3000;
+
+// Unique identifier generated every time the backend starts
+const serverSessionId = randomUUID();
 
 // Restore saved inventory when the backend starts
 loadInventory(books);
@@ -44,6 +48,14 @@ app.get("/api/health", (req, res) => {
         status: "online",
         project: "The Forgotten Depths",
         message: "API is healthy!"
+    });
+});
+
+// Frontend uses this endpoint to detect backend restarts
+app.get("/api/session", (req, res) => {
+    res.json({
+        sessionId: serverSessionId,
+        startedAt: new Date().toISOString()
     });
 });
 

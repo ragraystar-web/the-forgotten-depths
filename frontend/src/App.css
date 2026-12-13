@@ -1833,3 +1833,145 @@
   }
 }
 
+
+/* ========================================
+   SITE CHANGELOG POP-OUT
+======================================== */
+
+.changelog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(5px);
+}
+
+.changelog-panel {
+  position: relative;
+  width: 100%;
+  max-width: 570px;
+  max-height: 85vh;
+  overflow-y: auto;
+
+  padding: 38px;
+
+  color: #e9dfce;
+  background:
+    linear-gradient(
+      rgba(9, 17, 16, 0.97),
+      rgba(7, 12, 12, 0.99)
+    ),
+    url("./assets/forgotten-cavern.png") center / cover;
+
+  border: 1px solid #9b8150;
+  box-shadow: 0 20px 65px rgba(0, 0, 0, 0.75);
+}
+
+.changelog-close {
+  position: absolute;
+  top: 17px;
+  right: 20px;
+
+  width: 36px;
+  height: 36px;
+
+  background: transparent;
+  border: 1px solid #62583c;
+  color: #c9ad70;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.changelog-close:hover {
+  background: rgba(189, 163, 106, 0.12);
+  border-color: #c9ad70;
+}
+
+.changelog-eyebrow {
+  color: #c9ad70;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.changelog-panel h2 {
+  color: #e9dfce;
+  font-size: clamp(25px, 4vw, 34px);
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+
+.changelog-intro {
+  color: #aaa394;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.changelog-list {
+  border-top: 1px solid rgba(189, 163, 106, 0.35);
+}
+
+.changelog-entry {
+  padding: 19px 0;
+  border-bottom: 1px solid rgba(189, 163, 106, 0.25);
+}
+
+.changelog-date {
+  color: #c9ad70;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.changelog-entry h3 {
+  color: #e9dfce;
+  font-size: 17px;
+  margin: 7px 0;
+}
+
+.changelog-entry p {
+  color: #aaa394;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.changelog-continue {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+
+  background: #bda36d;
+  border: 1px solid #cbb77d;
+  color: #0b0d0e;
+
+  font-family: inherit;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.changelog-continue:hover {
+  background: #d1bb7e;
+}
+
+.changelog-footer {
+  margin-top: 17px;
+  color: #898477;
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .changelog-panel {
+    padding: 30px 22px;
+  }
+}
+

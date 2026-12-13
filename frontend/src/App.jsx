@@ -9,6 +9,7 @@ import Search from "./pages/Search";
 import ElderScrolls from './pages/ElderScrolls';
 import Warhammer from './pages/Warhammer';
 import OrderHistory from './pages/OrderHistory';
+import ChangelogModal from "./components/ChangelogModal";
 
 
 import './App.css';
@@ -30,6 +31,7 @@ function App() {
   const [checkoutCompleted, setCheckoutCompleted] = useState(false);
   const [completedOrderTotal, setCompletedOrderTotal] = useState(null);
   const checkoutLock = useRef(false);
+  const [isChangelogOpen, setIsChangelogOpen] = useState(false);
   
   useEffect(() => {
     fetch("/api/books")
@@ -37,6 +39,49 @@ function App() {
     .then((data) => setBooks(data))
     .catch((error) => console.error("Error fetching books:", error));
   }, []);
+
+  // Detect backend restarts and display the changelog
+  useEffect(() => {
+    let isMounted = true;
+
+    const checkServerSession = async () => {
+      try {
+        const response = await fetch("/api/session");
+
+        if (!response.ok) {
+          throw new Error("Unable to check server session.");
+        }
+
+        const data = await response.json();
+        const previousSession = localStorage.getItem(
+          "forgottenDepthsServerSession"
+        );
+
+        if (!isMounted) return;
+
+        if (previousSession !== data.sessionId) {
+          localStorage.setItem(
+            "forgottenDepthsServerSession",
+            data.sessionId
+          );
+
+          setIsChangelogOpen(true);
+        }
+      } catch (error) {
+        // The next check will retry if the backend is restarting.
+        console.log("Waiting for backend session:", error.message);
+      }
+    };
+
+  checkServerSession();
+
+  const interval = setInterval(checkServerSession, 5000);
+
+  return () => {
+    isMounted = false;
+    clearInterval(interval);
+  };
+}, []);
 
   const fetchOrders = async () => {
     setOrdersLoading(true);
@@ -259,6 +304,13 @@ return true;
         )}
         onCartClick={() => setIsCartOpen(!isCartOpen)}
       />
+
+      {/* Site Changelog */}
+      {isChangelogOpen && (
+        <ChangelogModal
+          onClose={() => setIsChangelogOpen(false)}
+        />
+      )}
 
       {/* Shopping Cart */}
       
