@@ -5,6 +5,7 @@ import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import Catalog from './pages/Catalog';
+import Search from "./pages/Search";
 import ElderScrolls from './pages/ElderScrolls';
 import Warhammer from './pages/Warhammer';
 import OrderHistory from './pages/OrderHistory';
@@ -471,6 +472,16 @@ return true;
         <Route path="/" element={<Home />} />
 
         <Route path="/catalog" element={<Catalog />} />
+
+        <Route
+          path="/search"
+           element={
+          <Search
+            books={books}
+            onSelectBook={setSelectedBook}
+          />
+            }
+        />
 
         <Route
           path="/elder-scrolls"

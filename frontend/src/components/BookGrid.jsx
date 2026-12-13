@@ -1,5 +1,5 @@
 
-function BookGrid({ books, universe, onSelectBook, onAddToCart }) {
+function BookGrid({ books, universe, onSelectBook }) {
   const filteredBooks = books.filter(
     (book) => book.universe === universe
   );
@@ -22,16 +22,20 @@ function BookGrid({ books, universe, onSelectBook, onAddToCart }) {
 
           <h3>{book.title}</h3>
           <p>{book.author}</p>
-          <p>{book.description}</p>
-          <p>₱{book.price.toLocaleString('en-PH')}</p>
+
+          <p className="book-price">
+            ₱{book.price.toLocaleString("en-PH")}
+          </p>
 
           <button
             type="button"
             className="add-to-cart-button"
-            disabled={book.stock === 0}
-            onClick={() => onAddToCart(book)}
+            onClick={(event) => {
+              event.stopPropagation();
+              onSelectBook(book);
+            }}
           >
-            {book.stock === 0 ? "Out of Stock" : "Add to Cart"}
+            View Details
           </button>
         </div>
       ))}

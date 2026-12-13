@@ -1490,3 +1490,346 @@
   opacity: 0.35;
   cursor: not-allowed;
 }
+
+
+/* ========================================
+   ARCHIVE SEARCH
+======================================== */
+
+/* Homepage search bar */
+
+.home-search-form {
+  display: flex;
+  align-items: center;
+  width: min(520px, 90%);
+  margin: 22px auto 0;
+  padding: 5px 8px 5px 16px;
+
+  background: rgba(8, 14, 14, 0.88);
+  border: 1px solid rgba(189, 163, 106, 0.75);
+  border-radius: 3px;
+
+  transition: border-color 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.home-search-form:focus-within {
+  border-color: #d1bb7e;
+  box-shadow: 0 0 15px rgba(189, 163, 106, 0.2);
+}
+
+.home-search-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #e9dfce;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.home-search-form input::placeholder {
+  color: #aaa394;
+}
+
+.search-symbol {
+  color: #c9ad70;
+  font-size: 27px;
+  line-height: 1;
+}
+
+.home-search-form button {
+  width: 40px;
+  height: 38px;
+  background: #bda36d;
+  border: none;
+  color: #0b0d0e;
+  font-size: 23px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.home-search-form button:hover {
+  background: #d1bb7e;
+}
+
+
+/* Navbar search icon */
+
+.navigation-search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(189, 163, 106, 0.5);
+  border-radius: 50%;
+  color: #c9ad70;
+  font-size: 23px;
+  transition: all 0.25s ease;
+}
+
+.navigation-search:hover {
+  color: #e9dfce;
+  border-color: #c9ad70;
+  background: rgba(189, 163, 106, 0.12);
+}
+
+
+/* Dedicated search page */
+
+.search-page {
+  min-height: calc(100vh - 100px);
+  padding: 65px 25px;
+  color: #e9dfce;
+
+  background:
+    linear-gradient(
+      rgba(5, 10, 11, 0.88),
+      rgba(5, 10, 11, 0.94)
+    ),
+    url("./assets/forgotten-cavern.png") center / cover fixed;
+}
+
+.search-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.search-container > h1 {
+  margin-top: 12px;
+  color: #e9dfce;
+  font-size: clamp(30px, 4vw, 46px);
+}
+
+.search-description {
+  margin-top: 12px;
+  color: #aaa394;
+  line-height: 1.7;
+}
+
+.archive-search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 750px;
+  margin: 35px 0 45px;
+  padding: 12px 18px;
+
+  background: rgba(8, 14, 14, 0.94);
+  border: 1px solid #62583c;
+}
+
+.archive-search-box:focus-within {
+  border-color: #c9ad70;
+  box-shadow: 0 0 14px rgba(189, 163, 106, 0.15);
+}
+
+.archive-search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #e9dfce;
+  font-family: inherit;
+  font-size: 16px;
+}
+
+.archive-search-box input::placeholder {
+  color: #898477;
+}
+
+.search-clear {
+  background: transparent;
+  border: none;
+  color: #c9ad70;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.search-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(189, 163, 106, 0.3);
+}
+
+.search-results-header h2 {
+  color: #c9ad70;
+  font-size: 20px;
+}
+
+.search-results-header span {
+  color: #aaa394;
+  font-size: 13px;
+}
+
+.search-placeholder {
+  color: #aaa394;
+  padding: 30px 0;
+}
+
+.search-no-results {
+  padding: 55px 20px;
+  text-align: center;
+  background: rgba(10, 16, 16, 0.75);
+  border: 1px solid #383b32;
+}
+
+.search-no-results span {
+  color: #c9ad70;
+  font-size: 30px;
+}
+
+.search-no-results h3 {
+  margin: 12px 0;
+  color: #e9dfce;
+}
+
+.search-no-results p {
+  color: #aaa394;
+}
+
+
+/* Search result cards */
+
+.search-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.search-result-card {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+
+  background: linear-gradient(145deg, #151c1b, #0b0e0e);
+  border: 1px solid #383b32;
+
+  transition: border-color 0.25s ease,
+              transform 0.25s ease;
+}
+
+.search-result-card:hover {
+  border-color: #b9a36a;
+  transform: translateY(-3px);
+}
+
+.search-result-cover {
+  flex: 0 0 125px;
+  height: 185px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background: #101514;
+  border: 1px solid #62583c;
+  color: #b9a36a;
+}
+
+.search-result-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.search-result-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.search-result-universe {
+  color: #c9ad70;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.search-result-info h3 {
+  color: #e9dfce;
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.search-result-author {
+  margin-top: 7px;
+  color: #aaa394;
+  font-size: 14px;
+}
+
+.search-result-info strong {
+  margin-top: 12px;
+  color: #c9ad70;
+}
+
+.search-result-info .add-to-cart-button {
+  margin-top: auto;
+  padding: 9px;
+}
+
+
+/* Return to home */
+
+.search-back-home {
+  display: inline-block;
+  margin-top: 45px;
+  color: #c9ad70;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.search-back-home:hover {
+  color: #e9dfce;
+}
+
+
+/* Responsive search layout */
+
+@media (max-width: 850px) {
+  .search-results-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .search-page {
+    padding: 45px 18px;
+    background-attachment: scroll;
+  }
+
+  .search-result-card {
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .search-result-cover {
+    flex-basis: 95px;
+    height: 145px;
+  }
+
+  .search-result-info h3 {
+    font-size: 15px;
+  }
+
+  .search-result-universe {
+    font-size: 9px;
+  }
+
+  .navigation-search {
+    width: 29px;
+    height: 29px;
+  }
+}
+
