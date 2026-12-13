@@ -21,6 +21,40 @@ const books = [
         stock: 10,
         description: "Fragments of history and forgotten stories from across Tamriel."
     },
+
+    {
+        id: "TES-003",
+        title: "The Last Songs of the Dragon Cult",
+        author: "The Nordic Chronicler",
+        cover: "/book-covers/the-last-songs-of-the-dragon-cult.png",
+        universe: "elder-scrolls",
+        category: "History",
+        price: 450,
+        stock: 10,
+        description: "An account of the Dragon Cult, its priesthood, and the ancient traditions that shaped Skyrim."
+    },
+    {
+        id: "TES-004",
+        title: "The Brass Secrets of the Dwemer",
+        author: "The Discerning Antiquarian",
+        cover: "/book-covers/the-brass-secrets-of-the-dwemer.png",
+        universe: "elder-scrolls",
+        category: "Lore",
+        price: 550,
+        stock: 10,
+        description: "Explore the lost civilization of the Dwemer, their tonal architecture, and mysterious machines."
+    },
+    {
+        id: "TES-005",
+        title: "The Oblivion Compendium",
+        author: "The Imperial Scholar",
+        cover: "/book-covers/the-oblivion-compendium.png",
+        universe: "elder-scrolls",
+        category: "Reference",
+        price: 500,
+        stock: 10,
+        description: "A study of the Daedric Princes, their realms of Oblivion, and the dangers of forbidden knowledge."
+    },
     {
         id: "WH-001",
         title: "The Imperium: A Chronicle of Mankind",
