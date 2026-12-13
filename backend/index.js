@@ -1,5 +1,6 @@
 
 const express = require("express");
+const path = require("path");
 const books = require("./books");
 const { calculateSubtotal } = require("./cobolCalculator");
 const { getOrders, saveOrder } = require("./orderStorage");
@@ -28,6 +29,11 @@ function generateOrderId() {
 }
 
 app.use(express.json());
+
+app.use(
+    "/book-covers",
+    express.static(path.join(__dirname, "../frontend/src/assets/book-covers"))
+);
 
 app.get("/", (req, res) => {
     res.send("The Forgotten Depths API is running!");
