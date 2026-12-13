@@ -1,3 +1,5 @@
+import logo from './assets/forgotten-depths-logo.webp';
+import cavernBg from './assets/forgotten-cavern.png';
 
 import { useState, useEffect, useRef } from 'react';
 import { Routes, Route } from 'react-router-dom';
@@ -28,6 +30,7 @@ function App() {
   const [checkoutCompleted, setCheckoutCompleted] = useState(false);
   const [completedOrderTotal, setCompletedOrderTotal] = useState(null);
   const checkoutLock = useRef(false);
+  const [isOrderHistoryOpen, setIsOrderHistoryOpen] = useState(false);
   
   useEffect(() => {
     fetch("/api/books")
