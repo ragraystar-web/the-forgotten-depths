@@ -1,23 +1,26 @@
+import BookGrid from '../components/BookGrid';
 
-function ElderScrolls() {
+function ElderScrolls({ books, onSelectBook, onAddToCart }) {
   return (
-    <main className="page-container">
-      <section className="catalog-intro">
-        <p className="eyebrow">ARCHIVE I</p>
-        <h1>The Elder Scrolls</h1>
-        <p>
-          Explore the chronicles, legends, magic, and forgotten
-          history of Tamriel.
-        </p>
-      </section>
+    <main className="archive-page">
+      <div className="archive-page-header">
+        <div className="archive-divider" aria-hidden="true">
+          <span>✦</span>
+        </div>
 
-      <section className="collection-grid">
-        <h2>The Chronicles of Tamriel</h2>
+        <p className="section-label">ARCHIVE I</p>
+        <h1>The Elder Scrolls Archive</h1>
         <p>
-          Discover the stories, characters, ancient civilizations,
-          and mysteries of the Elder Scrolls universe.
+          Chronicles, histories, and forgotten knowledge of Tamriel.
         </p>
-      </section>
+      </div>
+
+      <BookGrid
+        books={books}
+        universe="elder-scrolls"
+        onSelectBook={onSelectBook}
+        onAddToCart={onAddToCart}
+      />
     </main>
   );
 }
