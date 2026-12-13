@@ -315,55 +315,93 @@ return true;
       )}
 
       {/* Checkout */}
+      
+      {/* Checkout Modal */}
       {isCheckoutOpen && (
         <div className="checkout-panel">
-          <h2>Checkout</h2>
-          <p>Review your order before proceeding.</p>
-
-          <div className="checkout-items">
-            {cartItems.map((item) => (
-              <div className="checkout-item" key={item.id}>
-                <h3>{item.title}</h3>
-                <p>Quantity: {item.quantity}</p>
-                <p>
-                  Unit Price: ₱{item.price.toLocaleString('en-PH')}
-                </p>
-                <p>
-                  Subtotal: ₱
-                  {(item.price * item.quantity).toLocaleString('en-PH')}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <p>
-            Order Total: ₱
-            {(checkoutCompleted
-              ? completedOrderTotal
-              : cartTotal
-            ).toLocaleString('en-PH')}
-          </p>
-
-          <button
-            onClick={validateCheckout}
-            disabled={checkoutLoading || checkoutCompleted}
+          <section
+            className="checkout-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="checkout-title"
           >
-            {checkoutLoading
-              ? "Processing Order..."
-              : checkoutCompleted
-                ? "Order Completed"
-                : "Validate Order"}
-          </button>
+            <div className="checkout-header">
+              <div className="archive-divider" aria-hidden="true">
+                <span>✦</span>
+              </div>
 
-          {checkoutMessage && (
-            <p className="checkout-message">{checkoutMessage}</p>
-          )}
+              <p className="section-label">THE ARCHIVES ARE OPEN</p>
+              <h2 id="checkout-title">The Archive Checkout</h2>
+              <p>Review your selected volumes before confirming your order.</p>
+            </div>
 
-          <button onClick={() => setIsCheckoutOpen(false)}>
-            Back to Store
-          </button>
+            <div className="checkout-items">
+              {cartItems.map((item) => (
+                <div className="checkout-item" key={item.id}>
+                  <div className="checkout-item-info">
+                    <h3>{item.title}</h3>
+                    <p>{item.author}</p>
+                    <span>
+                      Quantity: {item.quantity} × ₱
+                      {item.price.toLocaleString("en-PH")}
+                    </span>
+                  </div>
+
+                  <strong>
+                    ₱
+                    {(item.price * item.quantity).toLocaleString("en-PH", {
+                      minimumFractionDigits: 2,
+                    })}
+                  </strong>
+                </div>
+              ))}
+            </div>
+
+            <div className="checkout-summary">
+              <span>Order Total</span>
+              <strong>
+                ₱
+                {(checkoutCompleted
+                  ? completedOrderTotal
+                  : cartTotal
+                ).toLocaleString("en-PH", {
+                  minimumFractionDigits: 2,
+                })}
+              </strong>
+            </div>
+
+            {checkoutMessage && (
+              <p className="checkout-message">{checkoutMessage}</p>
+            )}
+
+            <div className="checkout-actions">
+              <button
+                className="validate-order-button"
+                onClick={validateCheckout}
+                disabled={checkoutLoading || checkoutCompleted}
+              >
+                {checkoutLoading
+                  ? "Processing Order..."
+                  : checkoutCompleted
+                    ? "Order Completed"
+                    : "Validate Order"}
+              </button>
+
+              <button
+                className="back-to-store-button"
+                onClick={() => setIsCheckoutOpen(false)}
+              >
+                Back to Store
+              </button>
+            </div>
+
+            <p className="checkout-footer">
+              Your transaction will be recorded in the Order Archives.
+            </p>
+          </section>
         </div>
       )}
+
 
       {/* Application Pages */}
       <Routes>
