@@ -1,13 +1,21 @@
-import logo from './assets/forgotten-depths-logo.webp'
-import cavernBg from './assets/forgotten-cavern.png'
+
 import { useState, useEffect, useRef } from 'react';
-import './App.css'
+import { Routes, Route } from 'react-router-dom';
+
+import Navbar from './components/Navbar';
+import Home from './pages/Home';
+import Catalog from './pages/Catalog';
+import ElderScrolls from './pages/ElderScrolls';
+import Warhammer from './pages/Warhammer';
+import OrderHistory from './pages/OrderHistory';
+
+import './App.css';
+
 
 function App() {
   const [books, setBooks] = useState([]);
   const [cartItems, setCartItems] = useState([]);
   const [orders, setOrders] = useState([]);
-  const [isOrderHistoryOpen, setIsOrderHistoryOpen] = useState(false);
   const [ordersLoading, setOrdersLoading] = useState(false);
   const [ordersError, setOrdersError] = useState("");
   const [selectedOrder, setSelectedOrder] = useState(null);
@@ -471,6 +479,7 @@ return true;
 
         
 <section id="catalog" className="catalog-intro">
+  <div className="catalog-panel">
   <div className="archive-divider" aria-hidden="true">
   <span>✦</span>
   </div>
@@ -498,6 +507,7 @@ return true;
       </p>
       <span className="collection-link">ENTER ARCHIVE →</span>
     </a>
+  </div>
   </div>
 
   <div className="archive-divider" aria-hidden="true">

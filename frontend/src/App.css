@@ -3,7 +3,12 @@
    WEBSITE HEADER
 ========================= */
 
+
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
   width: 100%;
   min-height: 100px;
   padding: 10px 3%;
@@ -12,8 +17,12 @@
   justify-content: space-between;
   gap: 30px;
 
-  background: #090a0b;
+  background: rgba(9, 10, 11, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
   border-bottom: 1px solid rgba(196, 165, 116, 0.25);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
 }
 
 .brand img {
@@ -141,6 +150,27 @@
   padding: 80px 20px;
   text-align: center;
 }
+
+/* CENTERED ARCHIVE COLLECTION PANEL */
+
+.catalog-panel {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 45px 40px 50px;
+  box-sizing: border-box;
+
+  background:
+    linear-gradient(
+      rgba(5, 9, 12, 0.88),
+      rgba(5, 9, 12, 0.94)
+    ),
+    url('./assets/forgotten-cavern.png') center / cover fixed;
+
+  border: 1px solid rgba(184, 151, 92, 0.35);
+  border-radius: 8px;
+}
+
 
 .section-label {
   color: #c4a574;
@@ -891,12 +921,12 @@
   text-shadow: 0 0 8px rgba(196, 165, 116, 0.4);
 }
 
-
 .order-history {
   min-height: 100vh;
   width: 100%;
-  margin: 0;
-  padding: 60px 7%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 40px;
   box-sizing: border-box;
   color: #e8e1d5;
   background:
@@ -906,4 +936,3 @@
     ),
     url('./assets/forgotten-cavern.png') center / cover fixed;
 }
-
