@@ -613,7 +613,12 @@ return true;
                 <p>{selectedBook.author}</p>
                 <p>Category: {selectedBook.category}</p>
                 <p>{selectedBook.description}</p>
-                <p>₱{selectedBook.price.toLocaleString('en-PH')}</p>
+                <p>
+                  ₱{selectedBook.price.toLocaleString('en-PH', {
+                  minimumFractionDigits: 2,
+                  maximumFractionDigits: 2
+                  })}
+                </p>
                 <p>Stock Available: {selectedBook.stock}</p>
 
                 <p

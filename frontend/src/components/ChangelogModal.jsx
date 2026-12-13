@@ -3,6 +3,13 @@ function ChangelogModal({ onClose }) {
   const updates = [
     {
       date: "December 13, 2026",
+      title: "Consistent Currency Formatting",
+      description:
+        "Standardized Philippine peso displays across book catalogs, book details, and order history with two decimal places."
+    },
+
+    {
+      date: "December 13, 2026",
       title: "Shopping Cart Interaction",
       description:
         "Added click-outside functionality to close the shopping cart drawer, with improved backdrop interaction."

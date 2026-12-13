@@ -24,7 +24,10 @@ function BookGrid({ books, universe, onSelectBook }) {
           <p>{book.author}</p>
 
           <p className="book-price">
-            ₱{book.price.toLocaleString("en-PH")}
+            ₱{book.price.toLocaleString("en-PH", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+            })}
           </p>
 
           <button

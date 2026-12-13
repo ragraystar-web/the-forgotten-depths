@@ -73,16 +73,25 @@ function OrderHistory({
               <p><strong>{item.title}</strong></p>
               <p>Quantity: {item.quantity}</p>
               <p>
-                Unit Price: ₱{item.unitPrice.toLocaleString('en-PH')}
+                Unit Price: ₱{item.unitPrice.toLocaleString('en-PH', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+                })}
               </p>
               <p>
-                Subtotal: ₱{item.subtotal.toLocaleString('en-PH')}
+                Subtotal: ₱{item.subtotal.toLocaleString('en-PH', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+                })}
               </p>
             </div>
           ))}
 
           <h3>
-            Total: ₱{selectedOrder.total.toLocaleString('en-PH')}
+            Total: ₱{selectedOrder.total.toLocaleString('en-PH', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+            })}
           </h3>
 
           <button onClick={() => setSelectedOrder(null)}>
