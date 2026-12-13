@@ -437,6 +437,7 @@
 
 /* BOOK CATALOG */
 .book-grid {
+  align-items: stretch;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
   justify-content: center;
@@ -451,7 +452,23 @@
   border: 1px solid #383b32;
   padding: 22px;
   text-align: center;
+
+  display: flex;
+  flex-direction: column;
+
   transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.book-card .book-price {
+  color: #c7ad70;
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.book-card .add-to-cart-button {
+  margin-top: 12px;
 }
 
 .book-card:hover {
@@ -1442,3 +1459,34 @@
   }
 }
 
+/* EMPTY CART BUTTON */
+
+.cart-clear-button {
+  width: 100%;
+  margin-top: 14px;
+  margin-bottom: 16px;
+  padding: 11px;
+
+  background: transparent;
+  color: #bd7770;
+
+  border: 1px solid rgba(189, 119, 112, 0.55);
+
+  font-family: inherit;
+  font-weight: bold;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.cart-clear-button:hover:not(:disabled) {
+  background: rgba(150, 65, 65, 0.18);
+  border-color: #bd7770;
+  color: #e39a91;
+}
+
+.cart-clear-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}

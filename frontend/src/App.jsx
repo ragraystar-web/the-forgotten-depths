@@ -342,6 +342,23 @@ return true;
             </div>
 
             <button
+              className="cart-clear-button"
+              disabled={cartItems.length === 0}
+              onClick={() => {
+                const confirmed = window.confirm(
+                  "Are you sure you want to remove all items from your cart?"
+                );
+
+              if (confirmed) {
+                setCartItems([]);
+              }
+              }}
+            >
+              Empty Cart
+            </button>
+
+
+            <button
               className="checkout-button"
               disabled={cartItems.length === 0}
               onClick={() => {
