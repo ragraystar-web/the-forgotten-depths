@@ -73,10 +73,13 @@
    HERO SECTION
 ========================= */
 
+
 .hero {
-  min-height: 520px;
+  height: calc(100vh - 106px);
+  min-height: 0;
   width: 100%;
   padding: 100px 20px 80px;
+  box-sizing: border-box;
 
   display: flex;
   flex-direction: column;
@@ -96,8 +99,13 @@
       #0b0d0e 100%
     );
 
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
   border-bottom: 1px solid rgba(196, 165, 116, 0.2);
 }
+
 
 .hero-label {
   color: #c4a574;
@@ -308,8 +316,8 @@
   }
 
   .hero {
-    min-height: 430px;
-    padding: 70px 20px;
+  min-height: calc(100svh - 100px);
+  padding: 50px 20px;
   }
 
   .hero-description {
