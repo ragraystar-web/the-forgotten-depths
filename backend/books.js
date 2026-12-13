@@ -65,6 +65,50 @@ const books = [
         price: 550,
         stock: 10,
         description: "A chronicle of mankind, its empire, and its endless struggle for survival."
+    },
+    {
+        id: "WH-002",
+        title: "Echoes of Betrayal",
+        author: "The Remembrancer",
+        cover: "/book-covers/Echoes of Betrayal_ War-Torn Imperium-1.png",
+        universe: "warhammer-40k",
+        category: "History",
+        price: 650,
+        stock: 10,
+        description: "A historical account of the Horus Heresy, the betrayal that plunged the Imperium into an age of endless war."
+    },
+    {
+        id: "WH-003",
+        title: "The Omnissiah's Testament",
+        author: "The Magos Archivist",
+        cover: "/book-covers/Omnissiahs Testament_ Magos Archivist-2.png",
+        universe: "warhammer-40k",
+        category: "Technology",
+        price: 550,
+        stock: 10,
+        description: "An examination of the Adeptus Mechanicus, the Machine God, sacred technology, and the pursuit of lost knowledge."
+    },
+    {
+        id: "WH-004",
+        title: "Inquisitorial Archives: Heresy and Purity",
+        author: "Inquisitor-Lord Varn",
+        cover: "/book-covers/Inquisitorial Archives_ Varns Gothic Library-3.png",
+        universe: "warhammer-40k",
+        category: "Reference",
+        price: 500,
+        stock: 10,
+        description: "A classified collection of investigations, forbidden knowledge, heretical movements, and the Emperor's judgment."
+    },
+    {
+        id: "WH-005",
+        title: "Angels of Death: The Astartes Codex",
+        author: "The Imperial Strategist",
+        cover: "/book-covers/Angels of Death_ Astartes Codex-4.png",
+        universe: "warhammer-40k",
+        category: "Military Lore",
+        price: 600,
+        stock: 10,
+        description: "A study of the Space Marine Chapters, their gene-seed, traditions, doctrines, and role as the Emperor's finest warriors."
     }
 ];
 
