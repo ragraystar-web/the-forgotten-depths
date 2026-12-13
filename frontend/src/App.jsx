@@ -42,46 +42,8 @@ function App() {
 
   // Detect backend restarts and display the changelog
   useEffect(() => {
-    let isMounted = true;
-
-    const checkServerSession = async () => {
-      try {
-        const response = await fetch("/api/session");
-
-        if (!response.ok) {
-          throw new Error("Unable to check server session.");
-        }
-
-        const data = await response.json();
-        const previousSession = localStorage.getItem(
-          "forgottenDepthsServerSession"
-        );
-
-        if (!isMounted) return;
-
-        if (previousSession !== data.sessionId) {
-          localStorage.setItem(
-            "forgottenDepthsServerSession",
-            data.sessionId
-          );
-
-          setIsChangelogOpen(true);
-        }
-      } catch (error) {
-        // The next check will retry if the backend is restarting.
-        console.log("Waiting for backend session:", error.message);
-      }
-    };
-
-  checkServerSession();
-
-  const interval = setInterval(checkServerSession, 5000);
-
-  return () => {
-    isMounted = false;
-    clearInterval(interval);
-  };
-}, []);
+  setIsChangelogOpen(true);
+  }, []);
 
   const fetchOrders = async () => {
     setOrdersLoading(true);
