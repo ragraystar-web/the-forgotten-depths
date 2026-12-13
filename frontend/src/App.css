@@ -1232,3 +1232,213 @@
   }
 }
 
+
+/* ========================================
+   SHOPPING CART DRAWER
+======================================== */
+
+.cart-panel {
+  position: fixed;
+  top: 100px;
+  right: 0;
+  bottom: 0;
+  z-index: 1100;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 420px;
+  max-width: 100%;
+  max-height: calc(100vh - 100px);
+
+  padding: 28px;
+
+  color: #e9dfce;
+  background:
+    linear-gradient(rgba(9, 16, 16, 0.97), rgba(7, 11, 12, 0.99)),
+    url('./assets/forgotten-cavern.png') center / cover;
+
+  border-left: 1px solid rgba(196, 165, 116, 0.45);
+  box-shadow: -15px 0 45px rgba(0, 0, 0, 0.55);
+}
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(196, 165, 116, 0.3);
+}
+
+.cart-eyebrow {
+  color: #c4a574;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin: 0 0 8px;
+}
+
+.cart-header h2 {
+  color: #e9dfce;
+  font-size: 27px;
+  font-weight: normal;
+  margin: 0;
+}
+
+.cart-close-button {
+  width: 38px;
+  height: 38px;
+  color: #c4a574;
+  background: transparent;
+  border: 1px solid rgba(196, 165, 116, 0.45);
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.cart-close-button:hover {
+  color: #111;
+  background: #c4a574;
+}
+
+.cart-items {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.cart-item {
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(196, 165, 116, 0.2);
+}
+
+.cart-item-info h3 {
+  color: #e9dfce;
+  font-size: 16px;
+  font-weight: normal;
+  line-height: 1.5;
+  margin: 0 0 5px;
+}
+
+.cart-item-info p {
+  color: #b9a77f;
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
+.cart-item-info span {
+  color: #99958b;
+  font-size: 12px;
+}
+
+.cart-item-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 16px;
+}
+
+.cart-item-bottom strong {
+  color: #d6b979;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.cart-panel .quantity-controls {
+  margin: 0;
+  gap: 10px;
+}
+
+.cart-panel .quantity-controls button {
+  width: 30px;
+  height: 30px;
+}
+
+.cart-empty {
+  padding: 65px 10px;
+  text-align: center;
+}
+
+.cart-empty span {
+  color: #c4a574;
+  font-size: 30px;
+}
+
+.cart-empty p {
+  color: #e9dfce;
+  font-size: 16px;
+}
+
+.cart-empty small {
+  color: #99958b;
+}
+
+.cart-footer {
+  flex-shrink: 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(196, 165, 116, 0.35);
+}
+
+.cart-footer .cart-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 20px;
+  padding: 0;
+  border: none;
+  text-align: left;
+}
+
+.cart-footer .cart-total span {
+  color: #c9c0ad;
+  font-size: 14px;
+}
+
+.cart-footer .cart-total strong {
+  color: #d6b979;
+  font-size: 23px;
+}
+
+.checkout-button {
+  width: 100%;
+  min-height: 48px;
+  padding: 13px 18px;
+
+  color: #17130c;
+  background: #c4a574;
+  border: 1px solid #c4a574;
+
+  font-family: Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.checkout-button:hover:not(:disabled) {
+  background: #ddc18c;
+}
+
+.checkout-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cart-footer-note {
+  color: #898477;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.5;
+  margin: 15px 0 0;
+}
+
+@media (max-width: 600px) {
+  .cart-panel {
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 100vh;
+    padding: 24px 20px;
+  }
+}
+

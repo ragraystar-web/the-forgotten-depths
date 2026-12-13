@@ -260,59 +260,105 @@ return true;
       />
 
       {/* Shopping Cart */}
+      
+      {/* Shopping Cart Drawer */}
       {isCartOpen && (
         <div className="cart-panel">
-          <h2>Your Cart</h2>
+          <div className="cart-header">
+            <div>
+              <p className="cart-eyebrow">THE ARCHIVES</p>
+              <h2>Your Cart</h2>
+            </div>
+
+            <button
+              className="cart-close-button"
+              onClick={() => setIsCartOpen(false)}
+              aria-label="Close shopping cart"
+            >
+              ×
+            </button>
+          </div>
 
           {cartMessage && (
             <p className="cart-message">{cartMessage}</p>
           )}
 
-          {cartItems.length === 0 ? (
-            <p>Your cart is empty.</p>
-          ) : (
-            cartItems.map((item) => (
-              <div className="cart-item" key={item.id}>
-                <h3>{item.title}</h3>
-
-                <div className="quantity-controls">
-                  <button onClick={() => updateQuantity(item.id, -1)}>
-                    −
-                  </button>
-
-                  <span>{item.quantity}</span>
-
-                  <button onClick={() => updateQuantity(item.id, 1)}>
-                    +
-                  </button>
-                </div>
-
-                <p>Price: ₱{item.price.toLocaleString('en-PH')}</p>
-
-                <p>
-                  Subtotal: ₱
-                  {(item.price * item.quantity).toLocaleString('en-PH')}
-                </p>
+          <div className="cart-items">
+            {cartItems.length === 0 ? (
+              <div className="cart-empty">
+                <span>✦</span>
+                <p>Your archive is currently empty.</p>
+                <small>Discover a volume worth preserving.</small>
               </div>
-            ))
-          )}
+            ) : (
+              cartItems.map((item) => (
+                <div className="cart-item" key={item.id}>
+                  <div className="cart-item-info">
+                    <h3>{item.title}</h3>
+                    <p>{item.author}</p>
+                    <span>
+                      ₱{item.price.toLocaleString("en-PH")} each
+                    </span>
+                  </div>
 
-          <p className="cart-total">
-            Total: ₱{cartTotal.toLocaleString('en-PH')}
-          </p>
+                  <div className="cart-item-bottom">
+                    <div className="quantity-controls">
+                      <button
+                        onClick={() => updateQuantity(item.id, -1)}
+                        aria-label={`Decrease ${item.title} quantity`}
+                      >
+                        −
+                      </button>
 
-          <button
-            className="checkout-button"
-            disabled={cartItems.length === 0}
-            onClick={() => {
-              setIsCheckoutOpen(true);
-              setIsCartOpen(false);
-            }}
-          >
-            Proceed to Checkout
-          </button>
+                      <span>{item.quantity}</span>
+
+                      <button
+                        onClick={() => updateQuantity(item.id, 1)}
+                        aria-label={`Increase ${item.title} quantity`}
+                      >
+                        +
+                      </button>
+                    </div>
+
+                    <strong>
+                      ₱{(item.price * item.quantity).toLocaleString("en-PH", {
+                        minimumFractionDigits: 2,
+                      })}
+                    </strong>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+
+          <div className="cart-footer">
+            <div className="cart-total">
+              <span>Order Total</span>
+              <strong>
+                ₱{cartTotal.toLocaleString("en-PH", {
+                  minimumFractionDigits: 2,
+                })}
+              </strong>
+            </div>
+
+            <button
+              className="checkout-button"
+              disabled={cartItems.length === 0}
+              onClick={() => {
+                setIsCheckoutOpen(true);
+                setIsCartOpen(false);
+              }}
+            >
+              Proceed to Checkout
+            </button>
+
+            <p className="cart-footer-note">
+              Every volume holds a story worth remembering.
+            </p>
+          </div>
         </div>
       )}
+
 
       {/* Checkout */}
       
