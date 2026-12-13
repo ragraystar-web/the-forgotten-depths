@@ -170,7 +170,7 @@
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
   max-width: 1000px;
-  margin: 60px auto 0;
+  margin: 60px auto 85px;
   padding: 0 20px;
 }
 
@@ -404,7 +404,7 @@
   justify-content: center;
   gap: 24px;
   max-width: 1200px;
-  margin: 50px auto;
+  margin: 65px auto;
   padding: 0 20px;
 }
 
@@ -820,3 +820,9 @@
   }
 }
 
+/* SPACING BETWEEN ARCHIVE SELECTION AND COLLECTIONS */
+
+#elder-scrolls,
+#warhammer {
+  margin-top: 70px;
+}
