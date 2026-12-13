@@ -245,9 +245,13 @@ return true;
     {isOrderHistoryOpen && (
       <section className="order-history">
         <div className="order-history-header">
-          <h2>Order History</h2>
+          <div className="order-history-title">
+            <h2>THE ORDER ARCHIVES</h2>
+            <p>A record of every transaction preserved in the archives.</p>
+          </div>
+
           <button onClick={() => setIsOrderHistoryOpen(false)}>
-            Back to Store
+          ⌂ Home
           </button>
         </div>
 

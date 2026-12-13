@@ -752,6 +752,13 @@
   letter-spacing: 2px;
 }
 
+.order-history-title p {
+  color: #aaa99f;
+  font-size: 14px;
+  letter-spacing: 1px;
+  margin-top: 8px;
+}
+
 .order-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -799,10 +806,36 @@
   margin-top: 30px;
 }
 
+
 .order-detail-item {
-  padding: 15px 0;
+  padding: 14px 0;
   border-bottom: 1px solid rgba(184, 151, 92, 0.2);
 }
+
+.order-detail-item p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.order-detail-item p:first-child {
+  margin-bottom: 12px;
+  color: #c9a96e;
+  font-size: 17px;
+}
+
+.order-details h4 {
+  margin: 20px 0 12px;
+  color: #e8e1d5;
+}
+
+
+.order-details > h3:last-of-type {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: none;
+  color: #c9a96e;
+}
+
 
 .error-message {
   color: #ff7777;
@@ -857,3 +890,20 @@
   line-height: 1;
   text-shadow: 0 0 8px rgba(196, 165, 116, 0.4);
 }
+
+
+.order-history {
+  min-height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 60px 7%;
+  box-sizing: border-box;
+  color: #e8e1d5;
+  background:
+    linear-gradient(
+      rgba(5, 9, 12, 0.88),
+      rgba(5, 9, 12, 0.94)
+    ),
+    url('./assets/forgotten-cavern.png') center / cover fixed;
+}
+
